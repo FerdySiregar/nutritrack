@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NutriTrack - Kalkulator Gizi</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">NutriTrack</div>
+      <nav class="nav">
+        <a href="#">Home</a>
+        <a href="#">Riwayat</a>
+        <a href="#">Daftar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-area">
+    <section class="panel">
+      <div class="left">
+        <div class="controls">
+          <label>
+            makanan
+            <select id="foodSelect">
+              <option value="">-- pilih makanan --</option>
+            </select>
+          </label>
+
+          <label>
+            gr/porsi
+            <input id="grams" type="number" min="1" placeholder="100" />
+          </label>
+
+          <button id="calcBtn" class="btn primary">Hitung</button>
+        </div>
+
+        <table class="result-table" id="resultTable">
+          <thead>
+            <tr><th>Nama</th><th>Hasil</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nama makanan</td><td id="r-name">-</td></tr>
+            <tr><td>Gram / Porsi</td><td id="r-grams">-</td></tr>
+            <tr><td>Kalori (kcal)</td><td id="r-cal">-</td></tr>
+            <tr><td>Protein (g)</td><td id="r-prot">-</td></tr>
+            <tr><td>Karbohidrat (g)</td><td id="r-carb">-</td></tr>
+            <tr><td>Gula (g)</td><td id="r-sugar">-</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="right">
+        <button id="editBtn" class="btn warning">Edit</button>
+        <button id="saveBtn" class="btn accent">Simpan</button>
+        <button id="deleteBtn" class="btn danger">Hapus</button>
+      </div>
+    </section>
+
+    <hr />
+
+    <section class="history">
+      <h3>Riwayat (tersimpan di browser)</h3>
+      <ul id="historyList"></ul>
+    </section>
+  </main>
+
+  <template id="historyItem">
+    <li class="history-item">
+      <div class="info"></div>
+      <div class="time"></div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
